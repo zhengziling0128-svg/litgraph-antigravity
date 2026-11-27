@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LitGraph</title>
+  <style>
+    html, body, #root {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script src="/preload.js"></script>
+  <script>
+    (function () {
+      var token = new URLSearchParams(window.location.search).get('token');
+      if (token && typeof window.fetch === 'function') {
+        var origFetch = window.fetch.bind(window);
+        window.fetch = function (input, init) {
+          var urlStr = typeof input === 'string' ? input : (input && input.url) || '';
+          var isApi = urlStr.indexOf('/api/litgraph/') === 0 || (urlStr.indexOf(window.location.origin + '/api/litgraph/') === 0);
+          if (isApi) {
+            var nextInit = init ? Object.assign({}, init) : {};
+            var headers = new Headers(nextInit.headers || (typeof input !== 'string' && input && input.headers) || undefined);
+            if (!headers.has('x-sidecar-token')) headers.set('x-sidecar-token', token);
+            nextInit.headers = headers;
+            return origFetch(input, nextInit);
+          }
+          return origFetch(input, init);
+        };
+      }
+      window.addEventListener('message', function (ev) {
+        if (ev && ev.data && ev.data.type === 'theme-change') {
+          var vars = (ev.data.payload && ev.data.payload.cssVariables) || {};
+          if (vars['--background']) {
+            document.documentElement.style.setProperty('--dsw-alias-bg-base', vars['--background']);
+          }
+        }
+      });
+    })();
+  </script>
+  <script src="/app.js"></script>
+</body>
+</html>

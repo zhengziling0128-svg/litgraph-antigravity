@@ -1,0 +1,43 @@
+{
+  "name": "litgraph-antigravity",
+  "version": "0.4.1",
+  "description": "LitGraph literature knowledge-graph UI Sidecar plugin for Google Antigravity (star-map, timeline, insight trends, PDF/Zotero import, OCR, custom Gemini/OpenAI API Key).",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsdown"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "^1.2.0",
+    "sql.js": "^1.17.0",
+    "unpdf": "^2.2.2"
+  },
+  "devDependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "tsdown": "0.22.14",
+    "typescript": "5.9.3"
+  },
+  "keywords": [
+    "antigravity",
+    "sidecar",
+    "litgraph",
+    "literature",
+    "knowledge-graph",
+    "zotero",
+    "pdf",
+    "ocr"
+  ],
+  "author": "LitGraph contributors",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zhengziling0128-svg/litgraph-antigravity.git"
+  },
+  "homepage": "https://github.com/zhengziling0128-svg/litgraph-antigravity#readme",
+  "bugs": {
+    "url": "https://github.com/zhengziling0128-svg/litgraph-antigravity/issues"
+  }
+}

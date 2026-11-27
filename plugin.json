@@ -1,0 +1,12 @@
+{
+  "name": "litgraph",
+  "displayName": "LitGraph",
+  "version": "0.4.1",
+  "description": "Literature knowledge-graph UI Sidecar workbench for Google Antigravity: star-map, timeline, insight trends, PDF/Zotero import, OCR, and custom Gemini/OpenAI API Key.",
+  "license": "MIT",
+  "homepage": "https://github.com/zhengziling0128-svg/litgraph-antigravity",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zhengziling0128-svg/litgraph-antigravity.git"
+  }
+}
